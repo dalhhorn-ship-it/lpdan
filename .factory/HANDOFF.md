@@ -10,5 +10,5 @@ Dan's brief lpdan-update-2026-12.md. PRD docs/specs/landing-articles-2026-12.md 
 - Checks: check_page 69/0, smoke 78/0, metrics test green, check.sh ok. Reviewer pass done; findings fixed (branch label on key learnings, unmapped copy anchored or softened, Vitest wording, DASH-1 line, main focus outline). Reviewer note on adjacent .alt sections was wrong (#example sits between).
 
 ## Next
-- Not deployed: production is main; wait for Dan to say merge/PR, then deploy-watcher in background.
+- Merged to main 2026-12-06 (fast-forward 5646827..8cd84bb, Dan: "ok merge"); deploy-watcher launched in background — check its result / metrics.
 - When homebrain-learnings merges to danfactory main, drop the "not yet on main" label and re-anchor.
