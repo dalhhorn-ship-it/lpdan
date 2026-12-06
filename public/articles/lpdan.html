@@ -19,7 +19,7 @@
   <h1>This page improved its own factory</h1>
   <p class="lede">The page you came from is itself a danfactory project. lpdan is a Cloudflare Worker with static pages, shipped through the factory's git-to-Cloudflare flow. It went live on 14 November 2026 and hosts a <a href="../dashboard/">public copy of its factory dashboard</a>.</p>
 
-  <p>A small site turned out to be a good test bench. Because it used the template every day, lpdan found gaps the template's own tests had missed, fixed them locally and sent the fixes back upstream.</p>
+  <p>A small site turned out to be a good test bench. Because it used the template every day, lpdan hit gaps in real use, fixed them locally and sent the fixes back upstream.</p>
 
   <h2>What lpdan gave back</h2>
   <ul>
@@ -32,8 +32,9 @@
   <div class="take"><p><b>The takeaway:</b> a template gets better fastest when real projects use it and report back. Every fix in lpdan became a fix for every future project.</p></div>
 
   <h2>Key learnings from Homebrain and lpdan</h2>
+  <p><span class="tag">Status:</span> learnings 3 and 4 come from the Homebrain lessons, which are on the danfactory branch <code>claude/homebrain-learnings</code>, not yet on main.</p>
   <ol>
-    <li><b>Test new machinery on a real project.</b> Unit tests and fixtures missed what Homebrain and lpdan found in days.</li>
+    <li><b>Test new machinery on a real project.</b> The template's own tests and fixtures missed what Homebrain and lpdan hit in real use.</li>
     <li><b>Port features one by one, never by blind merge.</b> When a project sends work back, judge each feature against the current template: keep it, adapt it or drop it.</li>
     <li><b>Signals have to be honest.</b> A broken CI that shows no failures, or a docs check that reports false orphans, is worse than none. The fix is a check that fails loudly.</li>
     <li><b>Clean up before you stop.</b> Pending tests and loose ends carry over into the next run and cost real time.</li>

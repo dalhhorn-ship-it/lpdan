@@ -7,7 +7,7 @@ Dan's brief lpdan-update-2026-12.md. PRD docs/specs/landing-articles-2026-12.md 
 - public/articles/{homebrain.html,lpdan.html,article.css}; teaser section #articles in index.html after #example (index 65,510 / 65,536 B: no headroom left — the next addition needs a trim or a budget ADR).
 - Facts verified read-only vs danfactory main b94564b and branch claude/homebrain-learnings @01940d3 → docs/claims-articles-2026-12.md; numbers pinned in tests/fixtures/danfactory-articles-2026-12-facts.json by check_page article_checks (mutation-tested). smoke.mjs: article block; server now serves .css as text/css.
 - Corrections vs brief: no "first project"/"overnight" record → title "one mission on autopilot"; CI quote fix + check_workflows.py are branch-only; mission-report listing not built; lpdan live 14 Nov 2026; docs index fix upstream is 2d00a5d (lpdan 666f7e7/a3495b2 wrongly cite 134063d).
-- Checks: check_page 69/0, smoke 78/0, metrics test green, check.sh ok. Reviewer pass running/done (see commit log).
+- Checks: check_page 69/0, smoke 78/0, metrics test green, check.sh ok. Reviewer pass done; findings fixed (branch label on key learnings, unmapped copy anchored or softened, Vitest wording, DASH-1 line, main focus outline). Reviewer note on adjacent .alt sections was wrong (#example sits between).
 
 ## Next
 - Not deployed: production is main; wait for Dan to say merge/PR, then deploy-watcher in background.

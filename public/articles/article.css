@@ -16,6 +16,7 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 .brand{display:flex;align-items:center;min-height:44px;gap:12px;font:1.375rem var(--font-display);text-transform:uppercase;color:var(--ink);text-decoration:none}
 .brand i{width:26px;height:26px;background:var(--magenta);display:block}
 nav.top a.l{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1rem}
+main:focus{outline:none}
 main{display:block;padding:clamp(3rem,2rem + 4vw,6rem) 0}
 .kicker{display:flex;align-items:center;gap:.75rem;font:800 1rem/1.2 var(--font-sans);text-transform:uppercase;letter-spacing:.16em;margin:0 0 .75rem}
 .kicker::before{content:"";flex:none;width:24px;height:6px;background:var(--magenta)}

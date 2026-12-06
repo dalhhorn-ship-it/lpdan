@@ -5,7 +5,7 @@
   {"id": "docs/GOAL.md", "title": "Goal", "lines": 59, "summary": "Status: confirmed by Dan on 2026-11-06."},
   {"id": "docs/OPERATING-MODEL.md", "title": "Operating model", "lines": 78, "summary": "Approved by Dan on 2026-11-06, with rigor raised to L2. How this project is built:\u2026"},
   {"id": "docs/TECH-DEBT.md", "title": "Tech debt register", "lines": 22, "summary": "Known shortcuts and their cost; the dashboard reads this file plus automated signals\u2026"},
-  {"id": "docs/claims-articles-2026-12.md", "title": "Claims: articles, December 2026 (UPD-5)", "lines": 33, "summary": "Anchors: danfactory main **b94564b**; branch `claude/homebrain-learnings` at **01940d3**\u2026"},
+  {"id": "docs/claims-articles-2026-12.md", "title": "Claims: articles, December 2026 (UPD-5)", "lines": 46, "summary": "Anchors: danfactory main **b94564b**; branch `claude/homebrain-learnings` at **01940d3**\u2026"},
   {"id": "docs/claims-v0-2-0.md", "title": "Claims list: landing page sections for danfactory v0.2.0 (UPD-3, UPD-4)", "lines": 76, "summary": "Every claim in the \"From supervised to gated autonomy\" (`#autonomy`) and \"Worked\u2026"},
   {"id": "docs/decisions/0000-template.md", "title": "NNNN \u2014 Title", "lines": 15, "summary": "Status: proposed \\| accepted \\| superseded by NNNN \u00b7 Date: YYYY-MM-DD"},
   {"id": "docs/decisions/0001-use-danfactory-template.md", "title": "0001 \u2014 Start from the danfactory template", "lines": 12, "summary": "Status: accepted \u00b7 Date: 2026-11-06"},

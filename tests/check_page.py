@@ -263,7 +263,8 @@ def article_checks(check, html):
                            "about %d of its %d allowed continuations" % (hb["idle_continuations"], hb["max_continuations"]),
                            "<code>%s</code>, not yet on main" % f["branch"], "branch commit %s" % f["branch_commit"], "main at %s" % f["main"]],
         "lpdan.html": ["went live on %s" % lp["live_date"], "%d of lpdan's %d docs" % (lp["orphaned_docs"], lp["total_docs"]),
-                       "from %d to %d" % (lp["links_before"], lp["links_after"]), lp["index_fix_commit"], "main at %s" % f["main"]],
+                       "from %d to %d" % (lp["links_before"], lp["links_after"]), lp["index_fix_commit"], "main at %s" % f["main"],
+                       "learnings 3 and 4 come from the Homebrain lessons, which are on the danfactory branch <code>%s</code>, not yet on main" % f["branch"]],
     }
     for name, phrases in want.items():
         path = PUB / "articles" / name

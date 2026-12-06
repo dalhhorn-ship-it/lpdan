@@ -20,7 +20,7 @@
   <p class="lede">Homebrain ran danfactory's mission mode on a real project. You approve one brief, then the factory plans slices, writes locked acceptance tests, builds, gates and lands the work without asking you again.</p>
 
   <p>Mission mode is in the template: one brief with caps for budget, wall-clock time and the number of continuations. It never pushes to main, and you get a morning report and a Missions tab on the dashboard.</p>
-  <p>It worked. The report also showed where the factory still needed help, and Homebrain sent eight lessons back to the template. <span class="tag">Status:</span> these lessons are on the danfactory branch <code>claude/homebrain-learnings</code>, not yet on main.</p>
+  <p>The run also showed where the factory still needed help, and Homebrain sent eight lessons back to the template. <span class="tag">Status:</span> these lessons are on the danfactory branch <code>claude/homebrain-learnings</code>, not yet on main.</p>
 
   <h2>What went wrong, and what changed</h2>
   <ul>
@@ -28,7 +28,7 @@
     <li><b>Leftover tests blocked the next mission.</b> 18 acceptance tests from one mission were never admitted or retired. Every landing in the next mission failed on them, which cost about 20 minutes. The rule now: admit or retire pending tests before a mission stops. Listing any that remain in the mission report is specified, not built yet.</li>
     <li><b>Waiting cost turns.</b> While waiting on slow work, the agent spent about 15 of its 60 allowed continuations on turns that did nothing. Missions now wait in a bounded loop instead.</li>
     <li><b>The go must be typed where the work starts.</b> A handoff note may carry the brief, but never the approval.</li>
-    <li><b>Not every project uses Python tests.</b> Homebrain runs Vitest, and the admission step did not read its results, so every landing failed with "test not admitted". Reading Vitest's JUnit output, a clean way to retire a test when an approved spec changes, and better failure detail are specified and approved, and next in line.</li>
+    <li><b>Not every project uses Python tests.</b> Projects whose tests run on Vitest or another JUnit runner could not admit acceptance tests, so every Homebrain landing failed with "test not admitted". Reading JUnit results, a clean way to retire a test when an approved spec changes, and better failure detail are specified and approved, and next in line.</li>
   </ul>
 
   <div class="take"><p><b>The takeaway:</b> autonomy is only as good as its stopping rules. Caps, a clean slate at the end of a mission and honest red signals matter more than raw speed.</p></div>
