@@ -1,6 +1,6 @@
 # PRD: Landing page: articles section (December 2026 update)
 
-> Status: proposed · 2026-12-06, awaiting approval · Owner: product-manager · Backlog: M2 → UPD-5
+> Status: approved · 2026-12-06 · by user in chat ("1. separate 2. drop what is new 3 ok 4 drop"): separate article pages plus teaser, no "What's new", GOAL non-goal amended, no "coming next" line · Owner: product-manager · Backlog: M2 → UPD-5
 
 ## Problem
 Dan's copy brief (lpdan-update-2026-12.md, ~9 KB) has a "What's new in Danfactory" section, two articles (Homebrain: one night on autopilot; lpdan: the landing page that improved its own factory), key learnings and a "coming next" line. The page cannot take it inline: public/index.html is 64,964 B against a 65,536 B budget (tests/check_page.py:42), about 570 B headroom. GOAL.md non-goals say "No backend, CMS, blog, comments or search" (~line 46). #dashboard, #evals, #autonomy and #safely already cover part of "What's new". The brief's facts run to 2026-11-30, but the homebrain learnings are only on danfactory branch claude/homebrain-learnings and EVAL-3 is open.
@@ -14,7 +14,7 @@ Visitors can read the two stories and learnings without the landing page growing
 
 ## Scope
 1. "Articles" teaser section on index.html: two cards (title, one-line summary, link). Trim a few hundred bytes elsewhere if needed.
-2. Static pages public/articles/homebrain.html and public/articles/lpdan-gives-back.html, plus optionally public/articles/index.html holding "What's new" and key learnings. Shared small CSS (file or inline) reusing the page tokens.
+2. Static pages public/articles/homebrain.html and public/articles/lpdan-gives-back.html, with the key learnings at the end of the lpdan article (no articles index page, no "What's new"). Shared small CSS (file or inline) reusing the page tokens.
 3. docs/claims-articles-2026-12.md: facts checked read-only against danfactory main and branch claude/homebrain-learnings, anchored to a commit. Numbers pinned in tests/fixtures/*.json via check_page, as for docs/claims-v0-2-0.md.
 4. Lessons found only on the branch are labelled as not yet on danfactory main.
 
@@ -40,7 +40,13 @@ Riskiest: the GOAL non-goal. Static pages are arguably not a blog engine, but Da
 ## Effort and sequencing
 M. Slices: (1) GOAL decision and claims doc, (2) article pages, (3) teaser and budget trim. Needs a read-only danfactory checkout. Branch and preview, Dan approves the merge.
 
-## Open questions
+## Decisions (2026-12-06)
+1. Separate article pages plus a teaser on the landing page.
+2. "What's new in Danfactory" dropped: it overlaps existing sections.
+3. GOAL.md non-goal amended to allow hand-written static article pages.
+4. "Coming next: live eval results" dropped until EVAL-3 lands.
+
+## Open questions (resolved above)
 1. Placement: separate article pages plus a teaser (recommended), or raise the index budget via ADR and inline everything?
 2. "What's new in Danfactory": put it on public/articles/index.html (recommended) or skip it as overlapping existing sections?
 3. GOAL.md: amend the non-goal to allow static article pages (recommended), or keep it and drop the pages?

@@ -30,6 +30,7 @@
 | docs/GOAL.md | 59 | Status: confirmed by Dan on 2026-11-06. |
 | docs/OPERATING-MODEL.md | 78 | Approved by Dan on 2026-11-06, with rigor raised to L2.… — sections: Path and rigor:5, Agents and skills:12, Practices and habits:30, Policies:36, Commands (set in…:39, Quality gates:54, Deploy:62, Budgets:65, Deviations from path…:74 |
 | docs/TECH-DEBT.md | 22 | Known shortcuts and their cost; the dashboard reads this… |
+| docs/claims-articles-2026-12.md | 33 | Anchors: danfactory main **b94564b**; branch… |
 | docs/claims-v0-2-0.md | 76 | Every claim in the "From supervised to gated autonomy"… — sections: From supervised to…:5, Worked example…:26, New in v0.2.0…:44 |
 | docs/decisions/0000-template.md | 15 | Status: proposed \| accepted \| superseded by NNNN · Date:… |
 | docs/decisions/0001-use-danfactory-template.md | 12 | Status: accepted · Date: 2026-11-06 |
@@ -40,7 +41,7 @@
 | docs/decisions/0006-template-sync-1-2-0.md | 21 | Status: accepted (Dan approved… |
 | docs/design/ARCHITECTURE-plan.md | 41 | Split from [ARCHITECTURE.md](ARCHITECTURE.md) to stay… |
 | docs/design/ARCHITECTURE-tokens.md | 61 | Split from [ARCHITECTURE.md](ARCHITECTURE.md) to stay… |
-| docs/design/ARCHITECTURE.md | 102 | Proposed (awaiting Dan's approval), 2026-11-06. Technical… — sections: Context:5, File layout:8, CSS architecture:29, Design tokens, type…:41, Accessibility plan…:45, Performance budget…:59, Content truth:69, Test strategy:75, Deploy:91, Build plan and risks:100 |
+| docs/design/ARCHITECTURE.md | 104 | Proposed (awaiting Dan's approval), 2026-11-06. Technical… — sections: Context:5, File layout:8, CSS architecture:30, Design tokens, type…:42, Accessibility plan…:46, Performance budget…:60, Content truth:70, Test strategy:76, Deploy:93, Build plan and risks:102 |
 | docs/operating-model/AGENT-ROUTING.md | 89 | Which agent gets involved when. The main agent coordinates… — sections: Principles:5, By moment:12, Verification ladder…:44, Tie-breakers…:55, Path rosters…:68, Changelog:84 |
 | docs/operating-model/DECISION-TREE.md | 78 | Picks the operating model for a goal. Version 1.3.0. Keep… |
 | docs/operating-model/LEARNINGS.md | 47 | Append-only log written by `retro`. Each entry tags… |
@@ -68,7 +69,7 @@
 | docs/specs/agents-index-first.md | 49 | Status: approved · 2026-11-07 · by user in chat · Owner:… |
 | docs/specs/dashboard-observability-design.md | 175 | Status: accepted · 2026-11-07 · Owner: software-architect… — sections: Module layout:7, Model file:…:34, How each layer is…:50, SVG diagram…:79, Traceability keys…:88, data.json additions…:105, --print rows (one…:110, Empty states (AC2):114, Test strategy:118, Risks and spikes:134, Slice 1 build order…:142, Slice 2 as built:165, Slice 3 as built:171 |
 | docs/specs/dashboard-observability-tabs.md | 78 | Status: approved · 2026-11-07 · by user in chat (all three… — sections: Problem:5, Goal and success…:8, Users and user stories:11, Scope:16, Non-goals:35, Acceptance criteria:41, UX / behaviour notes:54, Risks and assumptions:59, Effort and sequencing:66, Open questions:73 |
-| docs/specs/landing-articles-2026-12.md | 47 | Status: proposed · 2026-12-06, awaiting approval · Owner:… |
+| docs/specs/landing-articles-2026-12.md | 53 | Status: approved · 2026-12-06 · by user in chat ("1.… |
 | docs/specs/landing-latest-features.md | 64 | Status: approved · 2026-11-07 · by user in chat (options:… — sections: Problem:5, Goal and success…:8, Users and user stories:11, Scope:16, Non-goals:24, Acceptance criteria:30, UX / behaviour notes:41, Risks and assumptions:46, Effort and sequencing:52, Open questions:55, Revision 2026-11-07…:60 |
 | docs/specs/landing-page.md | 233 | Status: confirmed by Dan on 2026-11-06 (see Decisions).… — sections: Problem statement:5, User story:8, Build constraints:11, Acceptance criteria:14, Non-goals:28, Sections in order…:31, Truth rules for the…:216, Scope cuts…:220, Decisions (Dan,…:227 |
 | docs/specs/landing-v0-2-0-features.md | 37 | Status: approved · 2026-11-15 · by user in chat ("1. svg… |

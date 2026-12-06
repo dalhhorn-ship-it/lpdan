@@ -12,6 +12,7 @@ public/                      # the only thing deployed (Worker static assets)
   copy.js                    # ~1 KB progressive enhancement: copy buttons only (moved out of inline for CSP)
   _headers                   # security headers, text/plain for challenge .md, noindex until launch
   fonts/archivo-latin.woff2, archivo-black-latin.woff2, OFL.txt   # self-hosted, latin subset, licence added
+  articles/homebrain.html, lpdan.html, article.css   # hand-written static articles (UPD-5), no JS; claims in docs/claims-articles-2026-12.md
   dashboard/index.html       # dated snapshot of this repo's own dashboard + back link; written by scripts/site_dashboard.py
   favicon.svg                # tiny SVG favicon (replaces the inline data: URI)
   img/og.png                 # 1200x630 social preview (~15 KB), generated once with Playwright; absolute og:image URL
@@ -83,8 +84,9 @@ Hero LCP is text (the mock is CSS, not an image). Target Lighthouse mobile ≥ 9
 5. HTML basics: `lang`, charset, viewport, title, description; one h1; no heading skips; unique ids; img alt + width + height; `button type`; balanced tags.
 6. Glyphs: every character in the page is inside the Google "latin" subset range.
 7. Size budgets (table above). Banned phrases: "trusted by", "stars", "testimonial".
+8. Articles (`article_checks`): numbers equal tests/fixtures/danfactory-articles-2026-12-facts.json, branch-only lessons labelled, linked from index, relative links exist, no scripts or external URLs, latin glyphs.
 
-**smoke.mjs (Playwright 1.63, Chromium, a node:http server over public/ serving .md as text/plain)**: viewports 375×667 and 1440×900 with no horizontal overflow; h1, subline and primary CTA inside the first viewport; no console errors; no request leaves the origin; JS-off context: all content present, copy buttons hidden, FAQ opens; JS-on: copy writes `data-copy` to the clipboard; every element with magenta text is ≥ 24px and bold/Archivo Black; cyan/yellow backgrounds carry ground text; challenge links return 200 text/*; first Tab focuses the skip link.
+**smoke.mjs (Playwright 1.63, Chromium, a node:http server over public/ serving .md as text/plain)**: viewports 375×667 and 1440×900 with no horizontal overflow; h1, subline and primary CTA inside the first viewport; no console errors; no request leaves the origin; JS-off context: all content present, copy buttons hidden, FAQ opens; JS-on: copy writes `data-copy` to the clipboard; every element with magenta text is ≥ 24px and bold/Archivo Black; cyan/yellow backgrounds carry ground text; challenge links return 200 text/*; first Tab focuses the skip link. Article pages at 375 and 1440: 200 with CSP, styled (served as text/css), no overflow, no errors, no third-party, internal links 200.
 
 **Not automated**: Lighthouse (manual, on the preview URL), external link liveness (`check_page.py --online`, manual), block-colour count per section (ui-comprehensive-tester checklist).
 

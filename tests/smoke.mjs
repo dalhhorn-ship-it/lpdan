@@ -11,7 +11,7 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch { ({ chromium } = await import('playwright')); }
 
 const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.woff2': 'font/woff2',
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript', '.woff2': 'font/woff2',
   '.webp': 'image/webp', '.png': 'image/png', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain' };
 
 // Apply public/_headers (CSP etc.) like Cloudflare would: blocks of "<pattern>" then indented "Name: value".
@@ -95,6 +95,31 @@ try {
     await page.keyboard.press('Tab');
     check(`first Tab focuses skip link @${w}`, await page.evaluate(() => document.activeElement?.classList.contains('skip')));
     await ctx.close();
+  }
+
+  // Article pages (docs/specs/landing-articles-2026-12.md): styled, no overflow, no errors, no third-party loads, links resolve
+  for (const name of ['homebrain', 'lpdan']) {
+    for (const [w, h] of [[375, 667], [1440, 900]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      const errors = [], foreign = [], bad = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(String(e)));
+      page.on('request', (r) => { const u = r.url(); if (!u.startsWith(origin) && !u.startsWith('data:')) foreign.push(u); });
+      page.on('response', (r) => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
+      const resp = await page.goto(`${origin}/articles/${name}.html`, { waitUntil: 'networkidle' });
+      const info = await page.evaluate(() => ({
+        ov: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        styled: getComputedStyle(document.body).backgroundColor === 'rgb(11, 11, 46)',
+        h1: !!document.querySelector('h1'),
+        links: [...document.querySelectorAll('a[href]')].map((a) => a.href).filter((u) => u.startsWith(location.origin)),
+      }));
+      check(`article ${name} 200 with CSP @${w}`, resp.status() === 200 && !!(await resp.allHeaders())['content-security-policy']);
+      check(`article ${name} styled, h1, no overflow @${w}`, info.styled && info.h1 && info.ov <= 0, `(+${info.ov}px)`);
+      check(`article ${name} no errors, no third-party, no 4xx @${w}`, !errors.length && !foreign.length && !bad.length, [...errors, ...foreign, ...bad].join('; '));
+      if (w === 375) for (const u of new Set(info.links)) { const r = await page.request.get(u.split('#')[0]); check(`article ${name} link ${u} resolves`, r.status() === 200); }
+      await ctx.close();
+    }
   }
 
   // JS off: content present, copy buttons hidden

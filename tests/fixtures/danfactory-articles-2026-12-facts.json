@@ -1,0 +1,8 @@
+{
+  "$comment": "Numbers on public/articles/*.html, checked against danfactory (docs/claims-articles-2026-12.md). Change only after re-checking upstream.",
+  "main": "b94564b",
+  "branch": "claude/homebrain-learnings",
+  "branch_commit": "01940d3",
+  "homebrain": {"lessons": 8, "leftover_tests": 18, "leftover_minutes": 20, "idle_continuations": 15, "max_continuations": 60},
+  "lpdan": {"live_date": "14 November 2026", "orphaned_docs": 22, "total_docs": 36, "links_before": 13, "links_after": 111, "index_fix_commit": "2d00a5d"}
+}

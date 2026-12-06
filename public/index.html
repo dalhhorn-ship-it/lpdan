@@ -317,6 +317,7 @@ footer p{margin:0;max-width:62ch}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer a{color:var(--ink-muted);text-decoration:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#articles .feat{margin-top:var(--space-8)}
 </style>
 </head>
 <body>
@@ -630,6 +631,17 @@ footer a{color:var(--ink-muted);text-decoration:none}
     </div>
     <p class="aside"><b>Honest limits.</b> One small library, one pilot, not a benchmark. All told it used 3.01 USD of the 5 USD daily cap. After the merge, 11 of 11 tests passed, and none of 12 invalid version strings was accepted, including some the tests do not cover. The failed runs were things like hook caches counted as tampering and a stale docs index on staging.</p>
     <p class="note">Numbers are from danfactory's pilot README. <a href="https://github.com/dalhhorn-ship-it/danfactory/tree/main/evals/spikes/pilot-semverlite">Read the evidence folder on GitHub</a>: the PRD, the tests, the runner log and the whole repo as a git bundle.</p>
+  </div>
+</section>
+
+<section id="articles" class="alt">
+  <div class="wrap">
+    <p class="kicker">Articles</p>
+    <h2>Notes from real projects</h2>
+    <ul class="feat">
+      <li><a href="articles/homebrain.html"><b>Homebrain: one mission on autopilot</b></a><span>Mission mode on a real project, and the lessons it sent back.</span></li>
+      <li><a href="articles/lpdan.html"><b>This page improved its own factory</b></a><span>What this site found, fixed and sent upstream.</span></li>
+    </ul>
   </div>
 </section>
 

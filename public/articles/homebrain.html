@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homebrain: one mission on autopilot · danfactory</title>
+<meta name="description" content="Homebrain ran danfactory's mission mode on a real project and sent eight lessons back to the template.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <div class="wrap"><a class="brand" href="../"><i aria-hidden="true"></i>danfactory</a><a class="l" href="../#articles">All articles</a></div>
+</nav>
+<main id="main" tabindex="-1">
+<article class="wrap">
+  <p class="kicker">Article · December 2026</p>
+  <h1>Homebrain: one mission on autopilot</h1>
+  <p class="lede">Homebrain ran danfactory's mission mode on a real project. You approve one brief, then the factory plans slices, writes locked acceptance tests, builds, gates and lands the work without asking you again.</p>
+
+  <p>Mission mode is in the template: one brief with caps for budget, wall-clock time and the number of continuations. It never pushes to main, and you get a morning report and a Missions tab on the dashboard.</p>
+  <p>It worked. The report also showed where the factory still needed help, and Homebrain sent eight lessons back to the template. <span class="tag">Status:</span> these lessons are on the danfactory branch <code>claude/homebrain-learnings</code>, not yet on main.</p>
+
+  <h2>What went wrong, and what changed</h2>
+  <ul>
+    <li><b>CI had been silently broken.</b> An unquoted <code>: </code> in one step name made the whole workflow file invalid YAML. Every GitHub Actions run failed at once with no jobs, so nothing looked red in the usual way. On the branch, the step name is quoted and a new check, <code>check_workflows.py</code>, parses every workflow as part of the factory's checks.</li>
+    <li><b>Leftover tests blocked the next mission.</b> 18 acceptance tests from one mission were never admitted or retired. Every landing in the next mission failed on them, which cost about 20 minutes. The rule now: admit or retire pending tests before a mission stops. Listing any that remain in the mission report is specified, not built yet.</li>
+    <li><b>Waiting cost turns.</b> While waiting on slow work, the agent spent about 15 of its 60 allowed continuations on turns that did nothing. Missions now wait in a bounded loop instead.</li>
+    <li><b>The go must be typed where the work starts.</b> A handoff note may carry the brief, but never the approval.</li>
+    <li><b>Not every project uses Python tests.</b> Homebrain runs Vitest, and the admission step did not read its results, so every landing failed with "test not admitted". Reading Vitest's JUnit output, a clean way to retire a test when an approved spec changes, and better failure detail are specified and approved, and next in line.</li>
+  </ul>
+
+  <div class="take"><p><b>The takeaway:</b> autonomy is only as good as its stopping rules. Caps, a clean slate at the end of a mission and honest red signals matter more than raw speed.</p></div>
+
+  <p class="note">Sources: danfactory main at b94564b for mission mode; the Homebrain lessons at branch commit 01940d3 (LEARNINGS.md, the homebrain-learnings PRD, the mission policy). Next: <a href="lpdan.html">This page improved its own factory</a>.</p>
+</article>
+</main>
+<footer><div class="wrap"><p>danfactory is a free community give-back from Dan. No cookies, no tracking. <a href="../">Back to the landing page</a></p></div></footer>
+</body>
+</html>

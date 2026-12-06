@@ -43,7 +43,7 @@ No numeric targets are promised on the page.
 ## Non-goals
 - No signup, newsletter, forms or any data collection.
 - No analytics trackers or cookie banners.
-- No backend, CMS, blog, comments or search.
+- No backend, CMS, blog engine, comments or search. Hand-written static article pages under public/articles/ are allowed (decided 2026-12-06, docs/specs/landing-articles-2026-12.md).
 - No fake social proof, testimonials, logos, counts or stars.
 - No full documentation site (link to the repo docs instead).
 - No comparison bashing of Lovable/Bolt/v0.

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This page improved its own factory · danfactory</title>
+<meta name="description" content="lpdan, this landing page, is a danfactory project. It found gaps in the template, fixed them and sent them upstream.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <div class="wrap"><a class="brand" href="../"><i aria-hidden="true"></i>danfactory</a><a class="l" href="../#articles">All articles</a></div>
+</nav>
+<main id="main" tabindex="-1">
+<article class="wrap">
+  <p class="kicker">Article · December 2026</p>
+  <h1>This page improved its own factory</h1>
+  <p class="lede">The page you came from is itself a danfactory project. lpdan is a Cloudflare Worker with static pages, shipped through the factory's git-to-Cloudflare flow. It went live on 14 November 2026 and hosts a <a href="../dashboard/">public copy of its factory dashboard</a>.</p>
+
+  <p>A small site turned out to be a good test bench. Because it used the template every day, lpdan found gaps the template's own tests had missed, fixed them locally and sent the fixes back upstream.</p>
+
+  <h2>What lpdan gave back</h2>
+  <ul>
+    <li><b>A roadmap that answers "what's next?"</b> The roadmap numbered open items per lane, so "what do we build next?" had two answers. lpdan replaced that with one global sequence, a "Next up" strip, collapsed finished milestones and a badge showing whether a spec is approved. The template adopted all of it as roadmap v2.</li>
+    <li><b>Two lost security protections.</b> A crafted package name could inject text into the factory's adoption report, so the report is now sanitised. And the deploy guard missed commands piped into a shell (<code>echo "... deploy" | sh</code>). lpdan fixed both, and they were ported back with regression tests.</li>
+    <li><b>A truthful docs health check.</b> The docs graph only counted Markdown links, so 22 of lpdan's 36 docs looked orphaned when they were in fact referenced. Counting plain-text links fixed it. In the template, known links went from 13 to 111.</li>
+    <li><b>A failure that only showed up in CI.</b> Generated files that git ignores were counted as link targets, so the docs index differed between a laptop and CI. That fix went upstream too.</li>
+  </ul>
+
+  <div class="take"><p><b>The takeaway:</b> a template gets better fastest when real projects use it and report back. Every fix in lpdan became a fix for every future project.</p></div>
+
+  <h2>Key learnings from Homebrain and lpdan</h2>
+  <ol>
+    <li><b>Test new machinery on a real project.</b> Unit tests and fixtures missed what Homebrain and lpdan found in days.</li>
+    <li><b>Port features one by one, never by blind merge.</b> When a project sends work back, judge each feature against the current template: keep it, adapt it or drop it.</li>
+    <li><b>Signals have to be honest.</b> A broken CI that shows no failures, or a docs check that reports false orphans, is worse than none. The fix is a check that fails loudly.</li>
+    <li><b>Clean up before you stop.</b> Pending tests and loose ends carry over into the next run and cost real time.</li>
+    <li><b>Visibility without asking.</b> In the template, every successful <code>git push</code> now rebuilds the dashboard, and the agent replies with its link and a one-line tech-debt note. The product owner stays informed without chasing the agent.</li>
+  </ol>
+
+  <p class="note">Sources: danfactory main at b94564b (roadmap v2, the adoption-report and deploy-guard fixes, LEARNINGS.md, the push hook, and 2d00a5d for the docs index) and lpdan's own git history. Previous: <a href="homebrain.html">Homebrain: one mission on autopilot</a>.</p>
+</article>
+</main>
+<footer><div class="wrap"><p>danfactory is a free community give-back from Dan. No cookies, no tracking. <a href="../">Back to the landing page</a></p></div></footer>
+</body>
+</html>

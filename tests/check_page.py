@@ -253,6 +253,39 @@ def v020_checks(check, html):
           and svg and not bad_svg, bad_svg)
 
 
+def article_checks(check, html):
+    """Static article pages (docs/specs/landing-articles-2026-12.md): numbers equal the fixture, honest branch label, no JS or third-party loads."""
+    f = json.loads((ROOT / "tests" / "fixtures" / "danfactory-articles-2026-12-facts.json").read_text(encoding="utf-8"))
+    hb, lp = f["homebrain"], f["lpdan"]
+    want = {
+        "homebrain.html": ["%s lessons back" % {8: "eight"}.get(hb["lessons"], hb["lessons"]),
+                           "%d acceptance tests from one mission" % hb["leftover_tests"], "about %d minutes" % hb["leftover_minutes"],
+                           "about %d of its %d allowed continuations" % (hb["idle_continuations"], hb["max_continuations"]),
+                           "<code>%s</code>, not yet on main" % f["branch"], "branch commit %s" % f["branch_commit"], "main at %s" % f["main"]],
+        "lpdan.html": ["went live on %s" % lp["live_date"], "%d of lpdan's %d docs" % (lp["orphaned_docs"], lp["total_docs"]),
+                       "from %d to %d" % (lp["links_before"], lp["links_after"]), lp["index_fix_commit"], "main at %s" % f["main"]],
+    }
+    for name, phrases in want.items():
+        path = PUB / "articles" / name
+        page = path.read_text(encoding="utf-8") if path.is_file() else ""
+        flat = re.sub(r"\s+", " ", page)
+        check("article %s: linked from index" % name, 'href="articles/%s"' % name in html)
+        check("article %s: numbers match the fixture" % name, page and not [w for w in phrases if w not in flat],
+              [w for w in phrases if w not in flat])
+        refs = re.findall(r'(?:href|src)="([^"]+)"', page)
+        missing = [u for u in refs if not re.match(r"(https?:|#|mailto:)", u)
+                   and not (path.parent / u.split("#")[0]).resolve().exists()]
+        check("article %s: relative links exist" % name, page and not missing, missing)
+        check("article %s: no scripts, no external URLs" % name, page and "<script" not in page.lower()
+              and not [u for u in refs if re.match(r"(https?:)?//", u)])
+        check("article %s: back link, stylesheet, skip link" % name, 'href="../"' in page
+              and 'href="article.css"' in page and 'class="skip" href="#main"' in page)
+        odd = sorted({c for c in page if not any(lo <= ord(c) <= hi for lo, hi in LATIN)})
+        check("article %s: characters inside the latin font subset" % name, not odd, [f"U+{ord(c):04X}" for c in odd])
+    css = (PUB / "articles" / "article.css").read_text(encoding="utf-8")
+    check("article.css: no remote url() or @import", not re.search(r"url\(\s*['\"]?(https?:|//)|@import", css))
+
+
 def main():
     results = []
 
@@ -423,6 +456,7 @@ def main():
 
     eval_checks(check, html, text)
     v020_checks(check, html)
+    article_checks(check, html)
     dashboard_checks(check)
 
     failed = [r for r in results if not r[1]]
